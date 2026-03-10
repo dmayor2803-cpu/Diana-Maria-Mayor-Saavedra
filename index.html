@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diana María Mayor Saavedra | Especialista en Paz y Desarrollo Territorial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a3a52;
+            --secondary: #2d5a7b;
+            --accent: #d4a574;
+            --light: #f8f9fa;
+            --dark: #1a1a1a;
+            --text: #333;
+            --text-light: #666;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: rgba(212, 165, 116, 0.1);
+            border-radius: 50%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 50%;
+            animation: float 25s infinite ease-in-out reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -30px) scale(1.1); }
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .profile-img-container {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 2rem;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid var(--accent);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .profile-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .profile-img-container:hover img {
+            transform: scale(1.1);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+
+        .hero .roles {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .hero .role {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hero .role::before {
+            content: '◆';
+            color: var(--accent);
+            font-size: 0.6rem;
+        }
+
+        .contact-hero {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-hero a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 50px;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .contact-hero a:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            fill: white;
+            opacity: 0.7;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 10%;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 1.5rem auto 0;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--light);
+        }
+
+        .about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            border-left: 4px solid var(--accent);
+        }
+
+        .highlight-box h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .stat:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+
+        /* Experience Section */
+        .experience {
+            background: white;
+        }
+
+        .timeline {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent), var(--primary));
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.1);
+            width: 90%;
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: 2rem;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 2rem;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px var(--accent);
+            top: 2rem;
+        }
+
+        .timeline-date {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .timeline-title {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .timeline-company {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .timeline-desc {
+            font-size: 0.95rem;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .timeline-desc ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .timeline-desc li {
+            padding-left: 1.5rem;
+            position: relative;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-desc li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* Education Section */
+        .education {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .edu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .edu-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .edu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .edu-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .edu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .edu-level {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .edu-title {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .edu-institution {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .edu-year {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .edu-status {
+            display: inline-block;
+            margin-left: 0.5rem;
+            padding: 0.2rem 0.8rem;
+            background: #e8f5e9;
+            color: #2e7d32;
+            border-radius: 15px;
+            font-size: 0.75rem;
+        }
+
+        /* Diplomas & Courses */
+        .diplomas {
+            background: white;
+        }
+
+        .diploma-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .diploma-category h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .diploma-list {
+            list-style: none;
+        }
+
+        .diploma-list li {
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+            background: var(--light);
+            border-radius: 8px;
+            border-left: 3px solid var(--accent);
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .diploma-list li:hover {
+            background: white;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            transform: translateX(5px);
+        }
+
+        .diploma-year {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Skills Section */
+        .skills {
+            background: var(--primary);
+            color: white;
+        }
+
+        .skills .section-header h2 {
+            color: white;
+        }
+
+        .skills .section-header h2::after {
+            background: var(--accent);
+        }
+
+        .skills .section-header p {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .skill-category {
+            background: rgba(255,255,255,0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s;
+        }
+
+        .skill-category:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-5px);
+        }
+
+        .skill-category h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: rgba(212, 165, 116, 0.2);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(212, 165, 116, 0.3);
+        }
+
+        /* References Section */
+        .references {
+            background: var(--light);
+        }
+
+        .ref-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .ref-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .ref-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .ref-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .ref-name {
+            font-size: 1.1rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .ref-role {
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .ref-entity {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .ref-contact {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .footer-contact {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-contact a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-contact a:hover {
+            opacity: 1;
+            color: var(--accent);
+        }
+
+        .copyright {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero .roles {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                justify-content: flex-start;
+                padding-left: 80px;
+                padding-right: 0;
+            }
+
+            .timeline-content {
+                width: 100%;
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+            }
+
+            .timeline-dot {
+                left: 30px;
+            }
+
+            section {
+                padding: 3rem 5%;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#perfil">Perfil</a></li>
+            <li><a href="#experiencia">Experiencia</a></li>
+            <li><a href="#educacion">Educación</a></li>
+            <li><a href="#formacion">Formación</a></li>
+            <li><a href="#habilidades">Habilidades</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <div class="profile-img-container">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop" alt="Diana María Mayor Saavedra">
+            </div>
+            <h1>Diana María Mayor Saavedra</h1>
+            <p class="subtitle">Especialista en Paz y Desarrollo Territorial</p>
+            <div class="roles">
+                <span class="role">Contadora Pública</span>
+                <span class="role">Psicóloga (VIII Semestre)</span>
+                <span class="role">Gestora Social</span>
+            </div>
+            <p style="max-width: 600px; margin: 2rem auto; opacity: 0.9; line-height: 1.8;">
+                Profesional con más de 10 años de experiencia en proyectos sociales, acompañamiento psicosocial, 
+                gestión administrativa y desarrollo comunitario. Comprometida con el logro de objetivos y el bienestar social de comunidades.
+            </p>
+            <div class="contact-hero">
+                <a href="mailto:dmayor2803@gmail.com">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    dmayor2803@gmail.com
+                </a>
+                <a href="tel:3208526687">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    320 852 6687
+                </a>
+                <a href="#">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    Villa María, Tolima
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="perfil">
+        <div class="section-header fade-in">
+            <h2>Acerca de Mí</h2>
+            <p>Profesional multidisciplinaria dedicada al desarrollo social y territorial</p>
+        </div>
+        <div class="about-content fade-in">
+            <div class="about-text">
+                <p>
+                    Soy una profesional en Contaduría Pública y Tecnología en Gestión Contable y Financiera, 
+                    con formación avanzada en Psicología (VIII semestre) y Especialista en Paz y Desarrollo Territorial.
+                </p>
+                <p>
+                    Mi trayectoria de más de 10 años me ha permitido desarrollar habilidades en la ejecución de programas 
+                    con enfoque de derechos, género y reconciliación, con sólidos conocimientos en sistematización de información, 
+                    elaboración de informes y trabajo interinstitucional.
+                </p>
+                <p>
+                    He trabajado con organizaciones como la Universidad Pedagógica y Tecnológica de Colombia, 
+                    ADECCO-ADR-USAID, FUCOLDE, FUPAD, y diversas entidades dedicadas al desarrollo comunitario 
+                    y la atención a víctimas del conflicto armado.
+                </p>
+            </div>
+            <div class="highlight-box">
+                <h3>Áreas de Especialización</h3>
+                <ul style="list-style: none; line-height: 2;">
+                    <li>✦ Acompañamiento psicosocial a familias víctimas del conflicto</li>
+                    <li>✦ Procesos de retorno, arraigo y empoderamiento comunitario</li>
+                    <li>✦ Gestión documental y administrativa</li>
+                    <li>✦ Formación con enfoque de género y reconciliación</li>
+                    <li>✦ Sistematización de experiencias pedagógicas</li>
+                    <li>✦ Resolución de conflictos y conciliación</li>
+                </ul>
+            </div>
+        </div>
+        <div class="stats fade-in">
+            <div class="stat">
+                <span class="stat-number">10+</span>
+                <span class="stat-label">Años de Experiencia</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number">15+</span>
+                <span class="stat-label">Organizaciones</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number">5</span>
+                <span class="stat-label">Títulos Profesionales</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience" id="experiencia">
+        <div class="section-header fade-in">
+            <h2>Experiencia Laboral</h2>
+            <p>Trayectoria profesional en el sector social y administrativo</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <span class="timeline-date">Ago 2024 - Dic 2024</span>
+                    <h3 class="timeline-title">Apoyo Operativo</h3>
+                    <p class="timeline-company">Universidad Pedagógica y Tecnológica de Colombia</p>
+                    <div class="timeline-desc">
+                        <ul>
+                            <li>Gestión de documentación y recursos del programa "Sonidos para la Construcción de Paz"</li>
+                            <li>Caracterizaciones en plataforma y elaboración de informes mensuales</li>
+                            <li>Sistematización de experiencias pedagógicas</li>
+                            <li>Coordinación logística de eventos pedagógicos</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <span class="timeline-date">Sep 2023 - Mar 2024</span>
+                    <h3 class="timeline-title">Profesional Social</h3>
+                    <p class="timeline-company">ADECCO - ADR - USAID Mi Tierra Próspera</p>
+                    <div class="timeline-desc">
+                        <ul>
+                            <li>Liderazgo de procesos comunitarios y logísticos del POSPR</li>
+                            <li>Conciliaciones entre colindantes</li>
+                            <li>Capacitación a gestores comunitarios en comunicación asertiva y resolución de conflictos</li>
+                            <li>Recopilación y sistematización de información para análisis técnicos, jurídicos y sociales</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <span class="timeline-date">2018 - 2022</span>
+                    <h3 class="timeline-title">Gestora Social</h3>
+                    <p class="timeline-company">FUCOLDE - FUPAD - Familias en su Tierra (FEST)</p>
+                    <div class="timeline-desc">
+                        <ul>
+                            <li>Acompañamiento psicosocial a familias víctimas del conflicto armado</li>
+                            <li>Impulso de procesos de retorno, arraigo y empoderamiento comunitario</li>
+                            <li>Ejecución de encuentros de formación con enfoque de género</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <span class="timeline-date">2017 - 2022</span>
+                    <h3 class="timeline-title">Auxiliar Administrativa</h3>
+                    <p class="timeline-company">Cooperativa Mutiactiva de Comercialización de Colombia</p>
+                    <div class="timeline-desc">
+                        <ul>
+                            <li>Elaboración de informes contables y administrativos</li>
+                            <li>Manejo de bases de datos y correspondencia</li>
+                            <li>Apoyo en gestión de recursos humanos y control de pagos</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <span class="timeline-date">Nov 2020 - Mar 2021</span>
+                    <h3 class="timeline-title">Encuestadora Salud Mental Posconflicto</h3>
+                    <p class="timeline-company">Universidad Externado de Colombia</p>
+                    <div class="timeline-desc">
+                        <ul>
+                            <li>Realización de encuestas de salud mental posconflicto</li>
+                            <li>Conteo de casas en sectores utilizando metodología de cartografía</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <span class="timeline-date">Mar - Oct 2017</span>
+                    <h3 class="timeline-title">Coordinadora Local ESPERE</h3>
+                    <p class="timeline-company">Fundación para la Reconciliación</p>
+                    <div class="timeline-desc">
+                        <ul>
+                            <li>Implementación de procesos de reconciliación en comunidades vulnerables</li>
+                            <li>Planeación de eventos y comités de control social</li>
+                            <li>Fortalecimiento de redes locales</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <span class="timeline-date">2010 - 2017</span>
+                    <h3 class="timeline-title">Cogestora Social</h3>
+                    <p class="timeline-company">CONFA, PROHACIENDO, Corporación Viviendo, Red Unidos</p>
+                    <div class="timeline-desc">
+                        <ul>
+                            <li>Levantamiento de línea base familiar y caracterización</li>
+                            <li>Coordinación de oferta institucional y fortalecimiento comunitario</li>
+                            <li>Facilitación de sesiones comunitarias y articulación interinstitucional</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="education" id="educacion">
+        <div class="section-header fade-in">
+            <h2>Educación</h2>
+            <p>Formación académica continua y multidisciplinaria</p>
+        </div>
+        <div class="edu-grid">
+            <div class="edu-card fade-in">
+                <span class="edu-level">Especialización</span>
+                <h3 class="edu-title">Especialista en Paz y Desarrollo Territorial</h3>
+                <p class="edu-institution">Corporación Unificada Nacional de Educación Superior (CUN)</p>
+                <span class="edu-year">2025</span>
+            </div>
+
+            <div class="edu-card fade-in">
+                <span class="edu-level">Pregrado</span>
+                <h3 class="edu-title">Contadora Pública</h3>
+                <p class="edu-institution">Corporación Unificada Nacional de Educación Superior (CUN)</p>
+                <span class="edu-year">2019</span>
+            </div>
+
+            <div class="edu-card fade-in">
+                <span class="edu-level">Tecnología</span>
+                <h3 class="edu-title">Tecnóloga en Gestión Contable y Financiera</h3>
+                <p class="edu-institution">Corporación Unificada Nacional de Educación Superior (CUN)</p>
+                <span class="edu-year">2018</span>
+            </div>
+
+            <div class="edu-card fade-in">
+                <span class="edu-level">Técnico Profesional</span>
+                <h3 class="edu-title">Técnico Profesional en Contabilidad y Finanzas</h3>
+                <p class="edu-institution">Corporación Unificada Nacional de Educación Superior (CUN)</p>
+                <span class="edu-year">2017</span>
+            </div>
+
+            <div class="edu-card fade-in">
+                <span class="edu-level">En Curso</span>
+                <h3 class="edu-title">Psicología - VIII Semestre</h3>
+                <p class="edu-institution">Universidad Nacional Abierta y a Distancia (UNAD)</p>
+                <span class="edu-year">En curso <span class="edu-status">105/160 créditos</span></span>
+            </div>
+
+            <div class="edu-card fade-in">
+                <span class="edu-level">Técnico Laboral</span>
+                <h3 class="edu-title">Técnico en Aseguramiento de la Calidad del Café en la Finca</h3>
+                <p class="edu-institution">SENA</p>
+                <span class="edu-year">2016</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diplomas Section -->
+    <section class="diplomas" id="formacion">
+        <div class="section-header fade-in">
+            <h2>Formación Complementaria</h2>
+            <p>Diplomados y cursos especializados</p>
+        </div>
+        <div class="diploma-categories">
+            <div class="diploma-category fade-in">
+                <h3>📚 Diplomados</h3>
+                <ul class="diploma-list">
+                    <li>
+                        <span class="diploma-year">2023</span>
+                        Gestión de Planes y Programas con Enfoque de Género - SENA
+                    </li>
+                    <li>
+                        <span class="diploma-year">2023</span>
+                        Gestión del Desarrollo Local - ESAP
+                    </li>
+                    <li>
+                        <span class="diploma-year">2023</span>
+                        Diversidad e Inclusión - Corporación Internacional de Líderes
+                    </li>
+                    <li>
+                        <span class="diploma-year">2023</span>
+                        Trastornos Adictivos - Corporación Internacional de Líderes
+                    </li>
+                    <li>
+                        <span class="diploma-year">2023</span>
+                        Prevención Suicida - Corporación Internacional de Líderes
+                    </li>
+                    <li>
+                        <span class="diploma-year">2023</span>
+                        Pruebas Clínicas - Corporación Internacional de Líderes
+                    </li>
+                    <li>
+                        <span class="diploma-year">2024</span>
+                        Organización Documental y Contratación Estatal - ESAP
+                    </li>
+                </ul>
+            </div>
+
+            <div class="diploma-category fade-in">
+                <h3>🎓 Cursos Especializados</h3>
+                <ul class="diploma-list">
+                    <li>
+                        <span class="diploma-year">2023</span>
+                        Competencias Básicas para Evaluación Psicológica - ESAP
+                    </li>
+                    <li>
+                        <span class="diploma-year">2023</span>
+                        Prevención del Suicidio - Corporación Internacional de Líderes
+                    </li>
+                    <li>
+                        <span class="diploma-year">2023</span>
+                        Estrategias Preventivas en la Conducta Suicida
+                    </li>
+                    <li>
+                        <span class="diploma-year">2023</span>
+                        Intervención de Familiares y Allegados en la Conducta Suicida
+                    </li>
+                    <li>
+                        <span class="diploma-year">2023</span>
+                        Reconocedor Predial Urbano y Rural - IGAC
+                    </li>
+                    <li>
+                        <span class="diploma-year">2023</span>
+                        Fundamentos de Administración de Tierras - IGAC
+                    </li>
+                    <li>
+                        <span class="diploma-year">2023</span>
+                        Herramientas de Captura de Información Catastral - IGAC
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="habilidades">
+        <div class="section-header fade-in">
+            <h2>Habilidades y Competencias</h2>
+            <p>Capacidades desarrolladas a lo largo de mi trayectoria profesional</p>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-category fade-in">
+                <h3>Intervención Social</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Acompañamiento psicosocial</span>
+                    <span class="skill-tag">Formación comunitaria</span>
+                    <span class="skill-tag">Apoyo familiar</span>
+                    <span class="skill-tag">Resolución de conflictos</span>
+                    <span class="skill-tag">Liderazgo territorial</span>
+                </div>
+            </div>
+
+            <div class="skill-category fade-in">
+                <h3>Gestión Administrativa</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Gestión documental</span>
+                    <span class="skill-tag">Sistematización de datos</span>
+                    <span class="skill-tag">Elaboración de informes</span>
+                    <span class="skill-tag">Trabajo interinstitucional</span>
+                    <span class="skill-tag">Contratación estatal</span>
+                </div>
+            </div>
+
+            <div class="skill-category fade-in">
+                <h3>Herramientas Digitales</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Microsoft Office</span>
+                    <span class="skill-tag">Bases de datos</span>
+                    <span class="skill-tag">Redes sociales</span>
+                    <span class="skill-tag">HTML básico</span>
+                    <span class="skill-tag">Java básico</span>
+                    <span class="skill-tag">SQL básico</span>
+                </div>
+            </div>
+
+            <div class="skill-category fade-in">
+                <h3>Enfoques Especializados</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Derechos humanos</span>
+                    <span class="skill-tag">Enfoque de género</span>
+                    <span class="skill-tag">Reconciliación</span>
+                    <span class="skill-tag">Paz territorial</span>
+                    <span class="skill-tag">Víctimas del conflicto</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- References Section -->
+    <section class="references" id="referencias">
+        <div class="section-header fade-in">
+            <h2>Referencias Laborales</h2>
+            <p>Contactos profesionales que avalan mi trayectoria</p>
+        </div>
+        <div class="ref-grid">
+            <div class="ref-card fade-in">
+                <div class="ref-icon">👤</div>
+                <h3 class="ref-name">Adriana Isabel Trujillo</h3>
+                <p class="ref-role">Coordinadora SISBEN</p>
+                <p class="ref-entity">Alcaldía Municipal de Chaparral</p>
+                <p class="ref-contact">313 267 2415</p>
+            </div>
+
+            <div class="ref-card fade-in">
+                <div class="ref-icon">👤</div>
+                <h3 class="ref-name">César Augusto Rodríguez</h3>
+                <p class="ref-role">Coordinador FEST</p>
+                <p class="ref-entity">FUPAD</p>
+                <p class="ref-contact">317 366 4505</p>
+            </div>
+
+            <div class="ref-card fade-in">
+                <div class="ref-icon">👤</div>
+                <h3 class="ref-name">Ana Lida Triana</h3>
+                <p class="ref-role">Profesional Social</p>
+                <p class="ref-entity">ADECCO</p>
+                <p class="ref-contact">312 510 5206</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto">
+        <div class="footer-content">
+            <div class="footer-logo">Diana María Mayor Saavedra</div>
+            <p>Especialista en Paz y Desarrollo Territorial | Contadora Pública | Psicóloga</p>
+            <div class="footer-contact">
+                <a href="mailto:dmayor2803@gmail.com">dmayor2803@gmail.com</a>
+                <a href="mailto:psicologadmayor@gmail.com">psicologadmayor@gmail.com</a>
+                <a href="tel:3208526687">Cel: 320 852 6687</a>
+                <a href="tel:3204733369">Tel: 320 473 3369</a>
+            </div>
+            <p style="margin-top: 1rem; opacity: 0.8;">MZ B Casa 8B / Villa María, Tolima</p>
+            <div class="copyright">
+                <p>&copy; 2025 Diana María Mayor Saavedra. Todos los derechos reservados.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.8rem;">Currículum vitae profesional</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.05)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
